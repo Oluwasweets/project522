@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(curl *)",
-      "PowerShell(Get-CimInstance *)"
+      "PowerShell(Get-CimInstance *)",
+      "Bash(gh auth *)",
+      "Bash(gh repo *)"
     ]
   }
 }
