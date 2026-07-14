@@ -1,0 +1,18 @@
+{
+  "name": "csc522-game-ir-system",
+  "version": "1.0.0",
+  "description": "CSC 522 Project 1: An Information Storage and Retrieval (ISR) system for a 50-record video game database, with a searchable website built on Node.js/Express and MongoDB.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js",
+    "dev": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongoose": "^8.5.0",
+    "mongodb-memory-server": "^9.4.0",
+    "dotenv": "^16.4.5"
+  }
+}

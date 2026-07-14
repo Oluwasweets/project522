@@ -1,0 +1,123 @@
+{\rtf1\ansi\ansicpg1252\deff0\deflang1033
+{\fonttbl{\f0\froman\fcharset0 Times New Roman;}{\f1\fmodern\fcharset0 Courier New;}}
+{\colortbl ;\red0\green0\blue0;}
+\margl1440\margr1440\margt1440\margb1440\paperw12240\paperh15840
+\viewkind4\uc1\pard\sa200\sl276\slmult1\f0\fs22
+\pard\qc\b\fs36 Project 1 Report \u8212? GameFinder: A Video Game Information Storage & Retrieval System\b0\fs22\par
+\pard\sa200\sl276\slmult1
+\b\fs28 1. Purpose and scope\b0\fs22\par
+GameFinder is a small-scale Information Storage & Retrieval (ISR) system: a curated collection of 50 video game records, stored in a database, searchable through a purpose-built website. It demonstrates the full ISR pipeline \u8212? record design, indexing, query processing, ranking, and evaluation \u8212? at a scale small enough to manually verify correctness.\par
+\b Domain:\b0  well-known video games spanning 1980\u8211?2022, chosen to give broad coverage across genre (RPG, FPS, platformer, strategy, sports, horror, etc.), platform (arcade, NES/SNES/N64, PlayStation/Xbox generations, Switch, PC, VR), and era, so that test queries can exercise every part of the schema.\par
+\par
+\b\fs28 2. Database design\b0\fs22\par
+Implemented in MongoDB (via Mongoose in Node.js). Each record ("document") has the following fields:\par
+\trowd\trgaph108\trleft0
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx3116
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx6232
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx9348
+\pard\intbl\fs20 \b Field\b0 \cell
+\pard\intbl\fs20 \b Type\b0 \cell
+\pard\intbl\fs20 \b Purpose\b0 \cell
+\row
+\trowd\trgaph108\trleft0
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx3116
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx6232
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx9348
+\pard\intbl\fs20 \f1 title\f0 \cell
+\pard\intbl\fs20 string\cell
+\pard\intbl\fs20 Primary identifier / most heavily weighted search field\cell
+\row
+\trowd\trgaph108\trleft0
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx3116
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx6232
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx9348
+\pard\intbl\fs20 \f1 developer\f0 \cell
+\pard\intbl\fs20 string\cell
+\pard\intbl\fs20 Studio that built the game\cell
+\row
+\trowd\trgaph108\trleft0
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx3116
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx6232
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx9348
+\pard\intbl\fs20 \f1 publisher\f0 \cell
+\pard\intbl\fs20 string\cell
+\pard\intbl\fs20 Company that published/distributed it\cell
+\row
+\trowd\trgaph108\trleft0
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx3116
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx6232
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx9348
+\pard\intbl\fs20 \f1 genre\f0 \cell
+\pard\intbl\fs20 string\cell
+\pard\intbl\fs20 Primary genre classification (controlled-ish vocabulary, ~25 distinct values across the 50 records)\cell
+\row
+\trowd\trgaph108\trleft0
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx3116
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx6232
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx9348
+\pard\intbl\fs20 \f1 platforms\f0 \cell
+\pard\intbl\fs20 array of strings\cell
+\pard\intbl\fs20 All platforms the game shipped on \u8212? supports faceted filtering\cell
+\row
+\trowd\trgaph108\trleft0
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx3116
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx6232
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx9348
+\pard\intbl\fs20 \f1 releaseYear\f0 \cell
+\pard\intbl\fs20 number\cell
+\pard\intbl\fs20 Supports range filtering and recency sorting\cell
+\row
+\trowd\trgaph108\trleft0
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx3116
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx6232
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx9348
+\pard\intbl\fs20 \f1 rating\f0 \cell
+\pard\intbl\fs20 number\cell
+\pard\intbl\fs20 Aggregate critic score (0\u8211?100), supports quality sorting\cell
+\row
+\trowd\trgaph108\trleft0
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx3116
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx6232
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx9348
+\pard\intbl\fs20 \f1 mode\f0 \cell
+\pard\intbl\fs20 string\cell
+\pard\intbl\fs20 Singleplayer / Multiplayer / Both\cell
+\row
+\trowd\trgaph108\trleft0
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx3116
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx6232
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx9348
+\pard\intbl\fs20 \f1 description\f0 \cell
+\pard\intbl\fs20 string\cell
+\pard\intbl\fs20 Free-text summary \u8212? the "body text" of the document\cell
+\row
+\trowd\trgaph108\trleft0
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx3116
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx6232
+\clbrdrt\brdrs\brdrw10\clbrdrl\brdrs\brdrw10\clbrdrb\brdrs\brdrw10\clbrdrr\brdrs\brdrw10\cellx9348
+\pard\intbl\fs20 \f1 tags\f0 \cell
+\pard\intbl\fs20 array of strings\cell
+\pard\intbl\fs20 Free-text keywords (3\u8211?5 per record) \u8212? the crowd-tag-style layer that captures things genre/platform can't (e.g. "souls-like", "open world", "story-driven")\cell
+\row
+\pard\sa200\sl276\slmult1\f0\fs22
+This mirrors the classic ISR distinction between \b controlled fields\b0  (genre, platform, year \u8212? good for filtering/faceting) and \b free text\b0  (description, tags \u8212? good for relevance-ranked keyword search), which is exactly the pattern real-world systems like library OPACs or Steam's own store pages use (see \f1 project2/ANALYSIS.md\f0  for the Steam comparison).\par
+\par
+\b\fs28 3. Indexing and ranking (the retrieval model)\b0\fs22\par
+A single \b weighted compound text index\b0  spans \f1 title\f0 , \f1 tags\f0 , \f1 genre\f0 , \f1 developer\f0 , \f1 publisher\f0 , and \f1 description\f0  (see \f1 models/Game.js\f0 ):\par
+\pard\li360\f1\fs20 weights: \{ title: 10, tags: 5, genre: 4, developer: 2, publisher: 2, description: 1 \}\line \f0\fs22\par
+\pard\sa200\sl276\slmult1
+MongoDB's \f1 $text\f0  operator tokenizes and stems the query, matches it against the index, and computes a \b textScore\b0  \u8212? a TF/IDF-style relevance score computed per field and combined using the configured weights. A match in \f1 title\f0  therefore outranks the same term appearing only in \f1 description\f0 , which matches standard IR practice of weighting title/subject fields above body text (analogous to field-weighted BM25 in systems like Elasticsearch).\par
+Default sort is by relevance score (\f1 sort=\{ score: \{ $meta: 'textScore' \} \}\f0 ); users can also sort by \f1 rating\f0  or by \f1 releaseYear\f0  (newest-first), and can combine free-text search with structured filters (\f1 genre\f0 , \f1 platform\f0 , \f1 yearMin\f0 /\f1 yearMax\f0 ) applied as an exact-match/range boolean AND on top of the text search \u8212? a hybrid retrieval model combining ranked and Boolean retrieval.\par
+\par
+\b\fs28 4. System architecture\b0\fs22\par
+- \b Database layer:\b0  MongoDB Atlas (cloud-hosted cluster), connected via \f1 MONGODB_URI\f0  in \f1 .env\f0 . For offline development without an Atlas account, \f1 db.js\f0  falls back to \f1 mongodb-memory-server\f0 , which runs a real local \f1 mongod\f0  binary and persists data to \f1 ./mongo-data\f0 .\par
+- \b API layer:\b0  Express REST endpoints (\f1 routes/search.js\f0 ) \u8212? \f1 /api/search\f0 , \f1 /api/meta\f0 , \f1 /api/games\f0 , \f1 /api/games/:id\f0 .\par
+- \b Presentation layer:\b0  a static HTML/CSS/JS website (\f1 public/\f0 ) with a search box, genre/platform/year filters, sort control, and a responsive card grid of results.\par
+This three-tier separation (data / API / UI) means the retrieval logic (query construction, ranking, filtering) lives entirely in one place (\f1 routes/search.js\f0 ) and can be evaluated independently of the UI \u8212? which is what \f1 EVALUATION.md\f0  does directly against the API.\par
+\par
+\b\fs28 5. How to reproduce\b0\fs22\par
+See \f1 README.md\f0  for setup. In short: \f1 npm install && npm run seed && npm start\f0 , then open \f1 http://localhost:3000\f0 .\par
+\par
+\b\fs28 6. Evaluation\b0\fs22\par
+Full methodology, test queries, and precision/recall/F1 results are in \f1 EVALUATION.md\f0 .\par
+}

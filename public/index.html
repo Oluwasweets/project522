@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GameFinder — Video Game ISR System</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>🎮 GameFinder</h1>
+    <p>An Information Storage &amp; Retrieval system over a 50-title video game database</p>
+  </header>
+
+  <main>
+    <section class="search-panel">
+      <form id="search-form">
+        <input type="text" id="q" placeholder="Search title, developer, genre, tags... (e.g. 'open world dark fantasy')" autocomplete="off" />
+
+        <div class="filters">
+          <label>Genre
+            <select id="genre"><option value="">Any</option></select>
+          </label>
+          <label>Platform
+            <select id="platform"><option value="">Any</option></select>
+          </label>
+          <label>Year from
+            <input type="number" id="yearMin" placeholder="min" />
+          </label>
+          <label>Year to
+            <input type="number" id="yearMax" placeholder="max" />
+          </label>
+          <label>Sort by
+            <select id="sort">
+              <option value="relevance">Relevance</option>
+              <option value="rating">Rating</option>
+              <option value="year">Newest</option>
+            </select>
+          </label>
+          <button type="submit">Search</button>
+          <button type="button" id="reset-btn">Reset</button>
+        </div>
+      </form>
+      <p id="result-count"></p>
+    </section>
+
+    <section id="results" class="results-grid"></section>
+  </main>
+
+  <footer>
+    <p>CSC 522 Project 1 &mdash; Node.js/Express + MongoDB text-search ranking</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
